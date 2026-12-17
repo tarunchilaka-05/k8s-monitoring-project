@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load-generator
+  template:
+    metadata:
+      labels:
+        app: load-generator
+    spec:
+      containers:
+        - name: load
+          image: busybox
+          command: 
+           - /bin/sh
+           - -c
+           -  >
+              while true; do 
+              wget -q -O- http://metrics-service:8000/ >/dev/null;
+              wget -q -O- http://metrics-service:8000/error >/dev/null 2>&1;
+              sleep 0.3; 
+              done
