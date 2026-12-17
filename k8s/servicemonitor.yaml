@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: metrics-svc-monitor
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: metrics-app
+  endpoints:
+  - port: http
+    path: /metrics
